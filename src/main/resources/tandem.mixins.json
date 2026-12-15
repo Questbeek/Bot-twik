@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "package": "dev.exocutor.tandem.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "MinecraftAccess",
+    "GuiAccess",
+    "CommonListenerAccess",
+    "HandshakeAccess",
+    "PacketDispatchMixin",
+    "HandshakeMixin",
+    "MinecraftMixin",
+    "BackgroundGuiMixin",
+    "BackgroundSoundMixin",
+    "DisconnectMixin",
+    "RespawnMixin",
+    "GameRenderStateAccess",
+    "BackgroundParticleMixin",
+    "ClientListenerAccess",
+    "ClientListenerMixin",
+    "ResourcePackMixin",
+    "HolderTagsAccess",
+    "RegistryTagsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "botdeck",
+  "version": "0.6.0",
+  "name": "BotDeck Single Client",
+  "description": "Single-window dual-profile automation. Session engine adapted from Tandem by Exocutor (MIT).",
+  "environment": "client",
+  "license": "MIT",
+  "authors": [
+    "Shepirec", "BotDeck contributors",
+    "Exocutor (Tandem session engine)"
+  ],
+  "entrypoints": {
+    "client": [
+      "dev.botdeck.BotDeck"
+    ]
+  },
+  "mixins": [
+    "tandem.mixins.json",
+    "botdeck.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-screen-api-v1": "*",
+    "fabric-key-mapping-api-v1": "*", "fabric-rendering-v1": "*",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-networking-api-v1": ">=6.4.1"
+  },
+  "breaks": {
+    "tandem": "*"
+  }
+}

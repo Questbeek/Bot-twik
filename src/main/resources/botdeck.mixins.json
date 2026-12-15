@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.botdeck.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "VanillaPayloadMixin",
+    "OfflineHandshakeMixin",
+    "FabricSessionEventsMixin",
+    "CommonPayloadMixin",
+    "RemoteEvents", "Actions", "ManualInputMixin",
+    "BackgroundPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

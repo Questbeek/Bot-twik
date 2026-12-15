@@ -1,0 +1,12 @@
+Session engine: Tandem by Exocutor, MIT license.
+Source: https://github.com/releaseofliability/tandem
+Commit: 53aab457fb74a6111a3e8324817085adf4bcd5a3
+Full license in TANDEM-LICENSE.txt.
+
+BotDeck modifications: offline-only entry point and menu; F8/F9 controls;
+background AFK input and disconnect/reconnect controls; protocol payload
+filtering on bot connections; deferred disconnection and login failure handling.
+This is a modified fork, not an official Tandem release.
+
+Additional changes: background local-player physics, Fabric session lifecycle
+callback isolation, bundled-payload filtering; integration test fixtures.
