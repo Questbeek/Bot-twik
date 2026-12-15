@@ -1,0 +1,52 @@
+import java.security.MessageDigest
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+plugins { id 'java' }
+version = '0.6.0'
+group = 'dev.botdeck'
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.compilerArgs.add('-proc:none') }
+jar { archiveFileName = "BotDeck-${version}-fabric-26.3.jar" }
+
+// 26.3 ships named classes. Compile directly against the pinned, unmodified client.
+def cacheDir = file(findProperty('clientLibs') ?: '.gradle/botdeck-libs')
+def artifacts = file('gradle/artifacts.lock').readLines().collect { it.split(' ') }
+def api = ['fabric-loader-', 'fabric-api-0.']
+def fetch = tasks.register('prepareClient') {
+    inputs.file('gradle/artifacts.lock')
+    outputs.dir(cacheDir)
+    doLast {
+        cacheDir.mkdirs()
+        artifacts.each { entry ->
+            def (sha, url) = entry
+            def target = new File(cacheDir, url.tokenize('/').last())
+            def digest = { f -> MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+            if (!target.exists() || digest(target) != sha) {
+                if (gradle.startParameter.offline) throw new GradleException("Missing or corrupt: $target")
+                def tmp = new File(cacheDir, target.name+'.part')
+                new URI(url).toURL().withInputStream { stream -> tmp.withOutputStream { it << stream } }
+                if (digest(tmp) != sha) throw new GradleException("Checksum failed for $url")
+                Files.move(tmp.toPath(),target.toPath(),StandardCopyOption.REPLACE_EXISTING)
+            }
+            if (api.any { target.name.startsWith(it) }) {
+                copy { from zipTree(target); include 'META-INF/jars/*.jar'; into cacheDir }
+            }
+        }
+    }
+}
+dependencies { compileOnly fileTree(cacheDir) { include '**/*.jar' } }
+compileJava.dependsOn fetch
+tasks.register('policyTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.botdeck.PolicyTest'
+}
+check.dependsOn policyTest
+test { dependsOn policyTest; failOnNoDiscoveredTests = false }
+
+tasks.register('refillTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.botdeck.RefillStateTest'
+}
+check.dependsOn refillTest
